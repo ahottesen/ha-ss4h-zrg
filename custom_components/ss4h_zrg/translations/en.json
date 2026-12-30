@@ -1,0 +1,57 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "SS4H Zigbee Rain Gauge",
+        "description": "Pick the sensor that changes state every time the bucket tips, and enter the volume (ml) it took to make the bucket tip during calibration.",
+        "data": {
+          "tip_entity": "Tip sensor (binary sensor)",
+          "calibrated_ml": "Measured volume per tip (ml)",
+          "funnel_radius_mm": "Funnel inlet radius (mm)"
+        },
+        "data_description": {
+          "tip_entity": "The Zigbee door sensor (for example Aqara) that the magnet on the bucket triggers.",
+          "calibrated_ml": "Pour water into the bucket until it tips and note the volume. The SS4H-ZRG default is 5.0 ml. Use your own measured value, for example 4.9.",
+          "funnel_radius_mm": "Inner radius of the funnel that collects the rain. The SS4H-ZRG default is 55 mm."
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "This tip sensor is already set up."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Settings for SS4H Zigbee Rain Gauge",
+        "description": "A new calibration applies from the next tip. Rain already recorded is kept.",
+        "data": {
+          "tip_entity": "Tip sensor (binary sensor)",
+          "calibrated_ml": "Measured volume per tip (ml)",
+          "funnel_radius_mm": "Funnel inlet radius (mm)"
+        },
+        "data_description": {
+          "tip_entity": "The Zigbee door sensor (for example Aqara) that the magnet on the bucket triggers.",
+          "calibrated_ml": "Pour water into the bucket until it tips and note the volume. The SS4H-ZRG default is 5.0 ml. Use your own measured value, for example 4.9.",
+          "funnel_radius_mm": "Inner radius of the funnel that collects the rain. The SS4H-ZRG default is 55 mm."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "total": {
+        "name": "Total rainfall"
+      },
+      "today": {
+        "name": "Rainfall today"
+      },
+      "last_hour": {
+        "name": "Rainfall last hour"
+      },
+      "tips": {
+        "name": "Tips total"
+      }
+    }
+  }
+}

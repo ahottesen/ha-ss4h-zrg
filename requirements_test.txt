@@ -1,0 +1,4 @@
+pytest-homeassistant-custom-component==0.13.375
+# Same pin as Home Assistant's own package constraints. Newer releases break
+# the test plugin's Bluetooth mocks.
+habluetooth==7.1.2

@@ -1,0 +1,11 @@
+{
+  "domain": "ss4h_zrg",
+  "name": "SS4H Zigbee Rain Gauge",
+  "codeowners": ["@ahottesen"],
+  "config_flow": true,
+  "documentation": "https://github.com/ahottesen/ha-ss4h-zrg",
+  "iot_class": "calculated",
+  "issue_tracker": "https://github.com/ahottesen/ha-ss4h-zrg/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}

@@ -1,0 +1,57 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "SS4H Zigbee Regnmåler",
+        "description": "Velg sensoren som endrer tilstand hver gang vippeskålen velter, og oppgi volumet (ml) som fikk skålen til å velte under kalibreringen.",
+        "data": {
+          "tip_entity": "Veltesensor (binær sensor)",
+          "calibrated_ml": "Målt volum per veltning (ml)",
+          "funnel_radius_mm": "Trakt-radius innvendig (mm)"
+        },
+        "data_description": {
+          "tip_entity": "Zigbee-dørsensoren (f.eks. Aqara) som magneten på vippeskålen aktiverer.",
+          "calibrated_ml": "Hell vann i vippeskålen til den velter, og noter volumet. Standard for SS4H-ZRG er 5,0 ml. Bruk din egen målte verdi, for eksempel 4,9.",
+          "funnel_radius_mm": "Innvendig radius på trakten som samler opp regnet. Standard for SS4H-ZRG er 55 mm."
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "Denne veltesensoren er allerede satt opp."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Innstillinger for SS4H Zigbee Regnmåler",
+        "description": "Ny kalibrering gjelder fra og med neste veltning. Tidligere nedbørsmengder beholdes.",
+        "data": {
+          "tip_entity": "Veltesensor (binær sensor)",
+          "calibrated_ml": "Målt volum per veltning (ml)",
+          "funnel_radius_mm": "Trakt-radius innvendig (mm)"
+        },
+        "data_description": {
+          "tip_entity": "Zigbee-dørsensoren (f.eks. Aqara) som magneten på vippeskålen aktiverer.",
+          "calibrated_ml": "Hell vann i vippeskålen til den velter, og noter volumet. Standard for SS4H-ZRG er 5,0 ml. Bruk din egen målte verdi, for eksempel 4,9.",
+          "funnel_radius_mm": "Innvendig radius på trakten som samler opp regnet. Standard for SS4H-ZRG er 55 mm."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "total": {
+        "name": "Nedbør totalt"
+      },
+      "today": {
+        "name": "Nedbør i dag"
+      },
+      "last_hour": {
+        "name": "Nedbør siste time"
+      },
+      "tips": {
+        "name": "Veltinger totalt"
+      }
+    }
+  }
+}
