@@ -69,11 +69,12 @@ entities:
 
 - Veltinger som skjer mens Home Assistant er avslått, eller mens veltesensoren er `unavailable`, telles ikke.
 - Nedbør fra før integrasjonen ble satt opp er ikke med i totalene.
+- Ved krasj eller strømbrudd kan veltinger de siste 30 sekundene gå tapt, fordi lagringen er litt forsinket.
 - Mengdene er et anslag. Nøyaktigheten avhenger av kalibreringen og av at vippeskålen fungerer slik den skal.
 
 ## Slik fungerer det
 
-Integrasjonen lytter på tilstandsendringene til veltesensoren. Hver endring mellom `på` og `av` telles som én velt. Totalen og dagsverdien lagres i Home Assistant og gjenopprettes etter omstart.
+Integrasjonen lytter på tilstandsendringene til veltesensoren. Hver endring mellom `på` og `av` telles som én velt. Totalen og dagsverdien lagres i Home Assistant og gjenopprettes etter omstart. Fjerner du integrasjonen, slettes de lagrede verdiene.
 
 ## Utvikling
 
@@ -89,4 +90,4 @@ pytest
 ## Lisens og kreditering
 
 - Kode: [MIT](LICENSE).
-- Regnmålerdesignet og kalibreringsmetoden er fra [SmartSolutions4Home](https://smartsolutions4home.com/ss4h-zrg-zigbee-rain-gauge/).
+- Regnmåleren SS4H-ZRG er designet av [SmartSolutions4Home](https://smartsolutions4home.com/ss4h-zrg-zigbee-rain-gauge/). Kalibreringsmetoden og trakt-radiusen på 55 mm er hentet fra deres beskrivelse.

@@ -158,6 +158,23 @@ async def test_totals_survive_a_restart(
     assert value(hass, gauge, "total") == pytest.approx(MM_PER_TIP, abs=1e-4)
 
 
+async def test_removing_the_gauge_deletes_its_totals(
+    hass: HomeAssistant,
+    gauge: MockConfigEntry,
+    hass_storage: dict[str, Any],
+) -> None:
+    key = f"{DOMAIN}.{gauge.entry_id}"
+    await flip(hass, STATE_ON)
+    assert await hass.config_entries.async_unload(gauge.entry_id)  # saves the totals
+    await hass.async_block_till_done()
+    assert key in hass_storage
+
+    await hass.config_entries.async_remove(gauge.entry_id)
+    await hass.async_block_till_done()
+    assert hass.config_entries.async_get_entry(gauge.entry_id) is None
+    assert key not in hass_storage
+
+
 async def test_new_calibration_applies_to_new_tips_only(
     hass: HomeAssistant, gauge: MockConfigEntry
 ) -> None:

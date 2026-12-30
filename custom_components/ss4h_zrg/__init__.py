@@ -32,9 +32,7 @@ type SS4HConfigEntry = ConfigEntry[RainCoordinator]
 async def async_setup_entry(hass: HomeAssistant, entry: SS4HConfigEntry) -> bool:
     """Set up one rain gauge."""
     settings = {**entry.data, **entry.options}
-    store: Store[dict[str, Any]] = Store(
-        hass, STORAGE_VERSION, f"{DOMAIN}.{entry.entry_id}"
-    )
+    store = _store(hass, entry)
     counter = RainCounter.from_dict(
         await store.async_load(),
         depth_per_tip_mm(settings[CONF_CALIBRATED_ML], settings[CONF_FUNNEL_RADIUS_MM]),
@@ -54,6 +52,21 @@ async def async_unload_entry(hass: HomeAssistant, entry: SS4HConfigEntry) -> boo
     unload_ok = await hass.config_entries.async_unload_platforms(entry, PLATFORMS)
     await entry.runtime_data.async_save()
     return unload_ok
+
+
+def _store(hass: HomeAssistant, entry: ConfigEntry) -> Store[dict[str, Any]]:
+    """Return the file that keeps this gauge's totals across restarts."""
+    return Store(
+        hass,
+        STORAGE_VERSION,
+        f"{DOMAIN}.{entry.entry_id}",
+        atomic_writes=True,  # a power cut mid-write must not corrupt the totals
+    )
+
+
+async def async_remove_entry(hass: HomeAssistant, entry: ConfigEntry) -> None:
+    """Delete the saved totals when the gauge is removed."""
+    await _store(hass, entry).async_remove()
 
 
 async def _async_options_updated(hass: HomeAssistant, entry: SS4HConfigEntry) -> None:
