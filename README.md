@@ -19,12 +19,14 @@ HACS-integrasjon for [SS4H-ZRG Zigbee Rain Gauge](https://smartsolutions4home.co
 - En SS4H-ZRG-måler der veltesensoren er en Zigbee-dørsensor lagt til i Home Assistant, via ZHA eller Zigbee2MQTT.
 - Sensoren må skifte mellom `på` og `av` ved hver veltning. Det gjør den når magneten flytter seg fra den ene siden av sensoren til den andre.
 
-## Installasjon med HACS
+## Installasjon
 
-1. Åpne **HACS**, trykk på menyen med tre prikker øverst til høyre, og velg **Custom repositories**.
-2. Lim inn `https://github.com/ahottesen/ha-ss4h-zrg`, velg kategorien **Integration**, og trykk **Add**.
-3. Søk etter **SS4H Zigbee Rain Gauge** i HACS og installer.
-4. Start Home Assistant på nytt.
+Integrasjonen er med i HACS sin standardliste, så du finner den direkte der.
+
+1. Søk etter **SS4H Zigbee Rain Gauge** og installer den. I Home Assistant 2026.11 og nyere ligger dette under **Innstillinger → Marketplace**. I tidligere versjoner bruker du **HACS**.
+2. Start Home Assistant på nytt.
+
+Finner du den ikke ennå? Det kan ta en stund etter at den er godkjent i standardlisten. Da kan du legge den til manuelt: i HACS (Home Assistant 2026.10 og eldre) trykker du på menyen med tre prikker øverst til høyre og velger **Custom repositories**. Lim inn `https://github.com/ahottesen/ha-ss4h-zrg`, velg kategorien **Integration**, og trykk **Add**. Installer deretter som vanlig.
 
 ## Oppsett
 
